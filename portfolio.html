@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Balkan Style Portfolio Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lato:300&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            background: linear-gradient(130deg, lightseagreen 0%, darkslategray 100%);
+            min-height: 100vh;
+            color: black;
+            overflow-x: hidden;
+        }
+        .hero {
+            position: relative;
+            width: 100vw;
+            min-height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, lightseagreen 40%, darkslategray 90%);
+            z-index: 1;
+            opacity: 0.96;
+            animation: heroGlow 4s infinite alternate;
+        }
+        @keyframes heroGlow {
+            from { filter: blur(4px); }
+            to { filter: blur(0px) brightness(1.1);}
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 64px 25px 40px 25px;
+        }
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 56px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 40px slategray;
+        }
+        .hero-content span {
+            display: block;
+            margin-top: 16px;
+            font-size: 25px;
+            letter-spacing: 8px;
+            font-weight: 400;
+            text-transform: uppercase;
+            color: aliceblue;
+            text-shadow: 0 1px 12px slategray;
+            backdrop-filter: blur(2px);
+        }
+        .gallery {
+            padding: 60px 0 220px;
+            position: relative;
+            max-width: 1320px;
+            margin: -70px auto 0 auto;
+            z-index: 2;
+        }
+        .gallery ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 36px;
+            justify-content: center;
+            padding-top: 16px;
+            width: 100%;
+        }
+        .gallery ul li {
+            backdrop-filter: blur(7px);
+            background: linear-gradient(130deg, white 60%, lightseagreen 100%);
+            border-radius: 18px;
+            box-shadow: 0 2px 32px lightseagreen, 0 2px 8px slategray;
+            overflow: hidden;
+            width: 270px;
+            position: relative;
+            transition: transform 0.24s cubic-bezier(.62,1.6,.5,.89), box-shadow 0.25s;
+            list-style: none;
+            border: 1px solid lightseagreen;
+        }
+        .gallery ul li::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: 0; right: 0; top: 0;
+            pointer-events:none;
+            background: linear-gradient(90deg, lightseagreen 75%, transparent 100%);
+            opacity: 0.12;
+        }
+        .gallery ul li:hover {
+            transform: scale(1.055) translateY(-13px);
+            box-shadow: 0 28px 62px lightseagreen, 0 8px 12px slategray;
+            border-color: lightseagreen;
+        }
+        .gallery ul li a {
+            display: block;
+            position: relative;
+        }
+        .gallery ul li img {
+            border-top-left-radius: 17px;
+            border-top-right-radius: 17px;
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.21s;
+            box-shadow: 0 7px 24px lightseagreen;
+        }
+        .gallery ul li:hover img {
+            filter: brightness(1.05) contrast(1.11) drop-shadow(0px 2px 22px lightseagreen) saturate(1.13);
+        }
+        /* Modal Portfolio Popup */
+        .port {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(100deg, slategray 65%, lightseagreen 100%);
+            z-index: 10311;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.5s, visibility 0.5s;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .port.item_open {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: all;
+            animation: fadeModal 0.6s;
+        }
+        @keyframes fadeModal {
+            from { opacity:0; transform:translateY(-40px);}
+            to { opacity:1; transform:translateY(0);}
+        }
+        .port .row {
+            background: linear-gradient(120deg, white 93%, lightseagreen 100%);
+            border-radius: 25px;
+            box-shadow: 0 8px 36px lightseagreen, 0 2px 8px slategray;
+            max-width: 820px;
+            margin: 100px auto;
+            position: relative;
+            padding: 64px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: center;
+        }
+        .description {
+            flex: 1 1 280px;
+            padding-right: 32px;
+        }
+        .description h1 {
+            font-size: 37px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.6;
+            margin: 0 0 24px 0;
+            color: lightseagreen;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 12px slategray;
+        }
+        .description p {
+            font-size: 18.8px;
+            line-height: 1.6;
+            color: black;
+            letter-spacing: 0.5px;
+        }
+        .port img {
+            max-width: 330px;
+            border-radius: 12px;
+            box-shadow: 0 2px 22px lightseagreen;
+            flex: 1 1 260px;
+        }
+        .close {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(120deg, lightseagreen 65%, slategray 100%);
+            color: white;
+            border-radius: 50%;
+            position: absolute;
+            right: 24px;
+            top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 29001;
+            font-size: 30px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px slategray;
+            transition: background 0.2s;
+        }
+        .close:hover {
+            background: linear-gradient(120deg, lightseagreen 65%, white 100%);
+            color: black;
+        }
+        @media (max-width: 990px) {
+            .gallery ul,
+            .gallery .row {
+                gap: 22px;
+            }
+            .port .row {
+                flex-direction: column;
+                padding: 32px 10px;
+                gap: 20px;
+                align-items: center;
+            }
+            .description {
+                padding-right: 0;
+            }
+            .port img {
+                max-width: 90vw;
+            }
+        }
+        @media (max-width: 650px) {
+            .gallery ul li {
+                width: 92vw;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .hero-content span {
+                font-size: 14px;
+            }
+            .port .row {
+                margin: 40px auto;
+                padding: 12px 2vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Balkan Style<br><span>[ Portfolio Gallery ]</span></h1>
+        </div>
+    </section>
+    <div id="top"></div>
+    <section class="gallery">
+        <div class="row">
+            <ul>
+                <!-- Gallery Thumbnails -->
+                <li>
+                    <a href="#item02"><img src="https://cdn.dribbble.com/users/545884/screenshots/3981307/lorena2.png" alt=""></a>
+                </li>
+                <li>
+                    <a href="#item02"><img src="https://cdn.dribbble.com/users/545884/screenshots/3892302/contact.png" alt=""></a>
+                </li>
+                <li>
+                    <a href="#item02"><img src="https://cdn.dribbble.com/users/545884/screenshots/4154721/dive--001.png" alt=""></a>
+                </li>
+                <li>
+                    <a href="#item01"><img src="https://cdn.dribbble.com/users/545884/screenshots/4356121/darko--dr.jpg" alt=""></a>
+                </li>
+                <li>
+                    <a href="#item02"><img src="https://cdn.dribbble.com/users/545884/screenshots/3695553/news.png" alt=""></a>
+                </li>
+                <li>
+                    <a href="#item01"><img src="https://cdn.dribbble.com/users/545884/screenshots/4360101/liberosis_--_12.png" alt=""></a>
+                </li>
+                <li>
+                    <a href="#item01"><img src="https://cdn.dribbble.com/users/545884/screenshots/3148799/technical-book.jpg" alt=""></a>
+                </li>
+                <li>
+                    <a href="#item01"><img src="https://cdn.dribbble.com/users/545884/screenshots/2883479/cover.jpg" alt=""></a>
+                </li>
+            </ul>
+        </div>
+        <!-- Portfolio Popups -->
+        <div id="item01" class="port">
+            <div class="row">
+                <span class="close" title="Close">&times;</span>
+                <div class="description">
+                    <h1>Item 01</h1>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus quis libero erat. Integer ac purus est. Proin erat mi, pulvinar ut magna eget, consectetur auctor turpis.</p>
+                </div>
+                <img src="https://cdn.dribbble.com/users/545884/screenshots/3981307/lorena2.png" alt="">
+            </div>
+        </div>
+        <div id="item02" class="port">
+            <div class="row">
+                <span class="close" title="Close">&times;</span>
+                <div class="description">
+                    <h1>Item 02</h1>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus quis libero erat. Integer ac purus est. Proin erat mi, pulvinar ut magna eget, consectetur auctor turpis.</p>
+                </div>
+                <img src="https://cdn.dribbble.com/users/545884/screenshots/2883479/cover.jpg" alt="">
+            </div>
+        </div>
+    </section>
+    <script>
+        document.querySelectorAll('.gallery ul li a').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                var itemID = this.getAttribute('href');
+                e.preventDefault();
+                document.querySelectorAll('.port').forEach(function(port) {
+                    port.classList.remove('item_open');
+                });
+                if (document.querySelector(itemID)) {
+                    document.querySelector(itemID).classList.add('item_open');
+                }
+                window.scrollTo({top: document.getElementById('top').offsetTop, behavior: 'smooth'});
+            });
+        });
+        document.querySelectorAll('.close').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.port').forEach(function(port) {
+                    port.classList.remove('item_open');
+                });
+            });
+        });
+        document.querySelectorAll('.port').forEach(function(port) {
+            port.addEventListener('click', function(e) {
+                if (e.target === port) {
+                    port.classList.remove('item_open');
+                }
+            });
+        });
+        document.querySelector('.hero').addEventListener('mousemove', function(e) {
+            var layers = document.querySelector('.hero-content');
+            var x = (e.clientX / window.innerWidth - 0.5) * 24;
+            var y = (e.clientY / window.innerHeight - 0.5) * 24;
+            layers.style.transform = "translate("+x+"px,"+y+"px)";
+        });
+        document.querySelector('.hero').addEventListener('mouseleave', function(e) {
+            document.querySelector('.hero-content').style.transform = "";
+        });
+    </script>
+</body>
+</html>
